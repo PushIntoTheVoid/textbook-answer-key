@@ -50,55 +50,75 @@ import java.util.Scanner;
 public class AcademicRiskClassifier {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Horas de estudio por semana: ");
+            int studyHours = sc.nextInt();
 
-        int horasEstudio = sc.nextInt();
-        int procentajeAsistencia = sc.nextInt();
-        double notaPromedio = sc.nextDouble();
+            System.out.print("Porcentaje de asistencia (0-100): ");
+            int attendancePercentage = sc.nextInt();
 
-        int puntajeRiesgo = 0;
+            System.out.print("Nota promedio (0-100): ");
+            double averageGrade = sc.nextDouble();
 
-        if (horasEstudio < 5) {
-            puntajeRiesgo += 2;
-        } else if (horasEstudio >= 5 && horasEstudio <= 9) {
-            puntajeRiesgo += 1;
+            boolean isValid = true;
+            if (studyHours < 0) {
+                System.out.println("Error: las horas de estudio no pueden ser negativas.");
+                isValid = false;
+            }
+            if (attendancePercentage < 0 || attendancePercentage > 100) {
+                System.out.println("Error: el porcentaje de asistencia debe estar entre 0 y 100.");
+                isValid = false;
+            }
+            if (averageGrade < 0 || averageGrade > 100) {
+                System.out.println("Error: la nota promedio debe estar entre 0 y 100.");
+                isValid = false;
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            int riskScore = 0;
+
+            if (studyHours < 5) {
+                riskScore += 2;
+            } else if (studyHours <= 9) {
+                riskScore += 1;
+            }
+
+            if (attendancePercentage < 70) {
+                riskScore += 3;
+            } else if (attendancePercentage <= 84) {
+                riskScore += 1;
+            }
+
+            if (averageGrade < 51) {
+                riskScore += 3;
+            } else if (averageGrade <= 70) {
+                riskScore += 1;
+            }
+
+            String category;
+            if (riskScore <= 2) {
+                category = "BAJO";
+            } else if (riskScore <= 5) {
+                category = "MEDIO";
+            } else {
+                category = "ALTO";
+            }
+
+            String recommendation = switch (category) {
+                case "BAJO" -> "Excelente desempeño, mantén tu ritmo actual de estudio.";
+                case "MEDIO" -> "Considera aumentar las horas de estudio y reforzar tu asistencia.";
+                case "ALTO" -> "Prioriza tutorías, mejora tu asistencia y aumenta las horas de estudio.";
+                default -> "Categoría no reconocida.";
+            };
+
+            System.out.printf("""
+                    %n=== RESULTADO DEL CLASIFICADOR ===
+                    Puntaje de riesgo: %d
+                    Categoría: %s
+                    Recomendación: %s%n""", riskScore, category, recommendation);
         }
-
-        if (procentajeAsistencia < 70) {
-            puntajeRiesgo += 3;
-        } else if (procentajeAsistencia >= 70 && procentajeAsistencia <= 84) {
-            puntajeRiesgo += 1;
-        }
-
-        if (notaPromedio < 51) {
-            puntajeRiesgo += 3;
-        } else if (notaPromedio >= 51 && notaPromedio <= 70) {
-            puntajeRiesgo += 1;
-        }
-
-        String categoria;
-        if (puntajeRiesgo >= 0 && puntajeRiesgo <= 2) {
-            categoria = "BAJO";
-        } else if (puntajeRiesgo >= 3 && puntajeRiesgo <= 5) {
-            categoria = "MEDIO";
-        } else {
-            categoria = "ALTO";
-        }
-
-        System.out.println(categoria);
-
-        switch (categoria) {
-            case "BAJO":
-                System.out.println("Recomendación: Excelente desempeño, mantén el ritmo.");
-                break;
-            case "MEDIO":
-                System.out.println("Recomendación: Considera aumentar las horas de estudio.");
-                break;
-            case "ALTO":
-                System.out.println("Recomendación: Busca apoyo adicional para mejorar.");
-                break;
-        }
-
-        sc.close();
     }
 }
