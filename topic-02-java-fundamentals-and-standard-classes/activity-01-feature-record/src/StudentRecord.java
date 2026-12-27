@@ -45,22 +45,35 @@ public class StudentRecord {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        String name = sc.next();
+        System.out.println("Nombre del estudiante: ");
+        String name = sc.nextLine();
+        System.out.println("Edad del estudiante (0-150): ");
         int age = sc.nextInt();
+        System.out.println("Promedio del estudiante (0-100): ");
         double average = sc.nextDouble();
+        System.out.println("Asistencia regular (true/false): ");
         boolean attendsRegularly = sc.nextBoolean();
 
+        boolean isValid = true;
+
+        String errorMessage = "";
+
         if (name.isBlank()) {
-            System.out.println("Name is required");
+            isValid = false;
+            errorMessage += "- Name is required\n";
         }
         if (age < 0 || age > 150) {
-            System.out.println("Age is invalid");
+            isValid = false;
+            errorMessage += "- Age is invalid\n";
         }
         if (average < 0 || average > 100) {
-            System.out.println("Average is invalid");
+            isValid = false;
+            errorMessage += "- Average is invalid";
         }
 
-        else {
+        if (!isValid) {
+            System.out.println(errorMessage);
+        } else {
             String data = """
                     === FICHA DE REGISTRO (%tF) ===
                     Nombre: %s
