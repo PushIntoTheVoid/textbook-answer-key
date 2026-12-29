@@ -6,5 +6,8 @@
  * @since Java 21
  */
 public class ConsoleOutput {
-    // TODO: Implementar método de impresión en consola
+
+    public void print(String report) {
+        System.out.println(report);
+    }
 }

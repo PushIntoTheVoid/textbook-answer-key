@@ -23,6 +23,26 @@
 public class SolidRefactoringMain {
 
     public static void main(String[] args) {
-        // TODO: Implementar solución de la Actividad 3.8.5
+        String student = "Ana Flores";
+        double promedio = 82.5;
+        int asistencia = 80;
+
+        // OCP: agregamos HighDemandCriterion sin modificar ReportFormatter ni ConsoleOutput
+        EvaluationCriterion[] criteria = {
+                new AttendanceCriterion(),
+                new AverageCriterion(),
+                new MixedCriterion(),
+                new HighDemandCriterion()
+        };
+
+        // SRP: cada clase cumple una sola responsabilidad
+        ReportFormatter formatter = new ReportFormatter();
+        ConsoleOutput output = new ConsoleOutput();
+
+        for (EvaluationCriterion criterion : criteria) {
+            double score = criterion.evaluar(promedio, asistencia);
+            String report = formatter.format(student, promedio, asistencia, criterion, score);
+            output.print(report);
+        }
     }
 }
