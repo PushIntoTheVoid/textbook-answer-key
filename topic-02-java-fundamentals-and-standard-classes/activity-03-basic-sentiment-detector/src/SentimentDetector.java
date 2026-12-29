@@ -50,8 +50,18 @@ public class SentimentDetector {
         final String[] negativas = { "malo", "lento", "error", "pesimo", "dificil" };
 
         Scanner sc = new Scanner(System.in);
+        // se puede usar expresiones regulares para quitar los signos de puntuacion, al
+        // lo cual hace referecia `\\p{Punct}.
+        // Pero aqui se observa un problema si alguie escribe "¡Excelente!", el token
+        // queda "¡excelente"
+        // Entonces usamos .replaceAll("[\\p{Punct}¡¿]", "")
+        String cleaned;
+        do {
+            System.out.print("Escribe una reseña: ");
+            cleaned = sc.nextLine().toLowerCase().replaceAll("[\\p{Punct}¡¿]", "").trim();
+        } while (cleaned.isBlank());
 
-        String[] message = sc.nextLine().trim().toLowerCase().replaceAll("\\p{Punct}", "").split("\\s+");
+        String[] message = cleaned.split("\\s+");
 
         int pos = 0;
         int neg = 0;
