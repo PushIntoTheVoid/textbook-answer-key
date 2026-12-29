@@ -43,7 +43,7 @@
  * }</pre>
  * 
  * </li>
- * <li>Calcula la distancia euclidiana con un bucle {@code for},
+ * <li>Calcula la d con un bucle {@code for},
  * {@code Math.pow} y {@code Math.sqrt}:
  * {@code d = sqrt(sum((perfilA[i] - perfilB[i])^2))}.</li>
  * <li>Si {@code d <= 2.0}, indica
@@ -60,24 +60,49 @@ public class NormalizationAndSimilarity {
     public static void main(String[] args) {
         double[] notas = { 45.0, 72.5, 90.0, 60.0, 81.5, 100.0 };
 
-        double min = Integer.MAX_VALUE;
-        double max = 0;
-        double avergae = 0;
+        double min = notas[0];
+        double max = notas[0];
+        double average = 0;
 
         for (double d : notas) {
             min = Math.min(min, d);
             max = Math.max(max, d);
-            avergae += d;
+            average += d;
         }
-        avergae = avergae / notas.length;
+        average = average / notas.length;
 
         double[] normalizadas = new double[notas.length];
+        double rango = max - min;
         for (int i = 0; i < normalizadas.length; i++) {
-            normalizadas[i] = (notas[i] - min) / (max - min);
+            if (rango == 0) {
+                normalizadas[i] = 0.0;
+            } else {
+                normalizadas[i] = (notas[i] - min) / rango;
+            }
         }
+
+        System.out.printf("Min: %.2f | Max: %.2f | Promedio: %.2f%n", min, max, average);
 
         for (int i = 0; i < normalizadas.length; i++) {
             System.out.printf("%.2f -> %.2f\n", notas[i], normalizadas[i]);
         }
+
+        // Parte B
+        double[] perfilA = { 5.0, 2.0, 4.0 };
+        double[] perfilB = { 4.0, 2.0, 5.0 };
+        double d = 0;
+        for (int i = 0; i < perfilA.length; i++) {
+            d += Math.pow(perfilA[i] - perfilB[i], 2);
+        }
+
+        d = Math.sqrt(d);
+        System.out.printf("Distancia euclidiana: %.2f%n", d);
+
+        if (d <= 2.0) {
+            System.out.println("Perfiles similares (buena recomendación)");
+        } else {
+            System.out.println("Perfiles distintos");
+        }
+
     }
 }
