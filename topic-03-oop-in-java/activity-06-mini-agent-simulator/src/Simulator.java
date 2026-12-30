@@ -7,5 +7,18 @@
  * @since Java 21
  */
 public class Simulator {
-    // TODO: Implementar arreglo Agent[] y método ejecutarRonda(String evento)
+    private final Agent[] agentes;
+    private int ronda = 0;
+
+    public Simulator(Agent[] agentes) {
+        this.agentes = agentes;
+    }
+
+    public void ejecutarRonda(String evento) {
+        ronda++;
+        System.out.printf("%n================ RONDA %d: %s ================%n", ronda, evento);
+        for (Agent agente : agentes) {
+            agente.actuar(evento);
+        }
+    }
 }
