@@ -67,7 +67,7 @@ public class NeuralNetworkMain {
         // Neuron neurona = new Neuron(pesos, sesgo, activacion);
         Layer andLayer = new Layer(1, pesos, sesgo, activacion);
         Layer orLayer = new Layer(1, pesos, -0.5, activacion);
-        Layer notLayer = new Layer(1, pesos, -0.5, activacion);
+
         NeuralNetwork andNeuralNetwork = new NeuralNetwork(new Layer[] { andLayer });
 
         NeuralNetwork orNeuralNetwork = new NeuralNetwork(new Layer[] { orLayer });
@@ -82,6 +82,28 @@ public class NeuralNetworkMain {
                     entrada[0],
                     entrada[1],
                     Arrays.toString(out), Arrays.toString(out2));
+        }
+
+        // XOR - RED NEURONAL MULTICAPA
+        Layer hiddenLayer = new Layer(new Neuron[] {
+                new Neuron(pesos, -0.5, activacion), // OR
+                new Neuron(new double[] { -1, -1 }, 1.5, activacion) // NAND
+        });
+        Layer outputLayer = new Layer(new Neuron[] {
+                new Neuron(pesos, -1.5, activacion), // AND
+        });
+
+        NeuralNetwork xorNeuralNetwork = new NeuralNetwork(new Layer[] { hiddenLayer, outputLayer });
+
+        System.out.printf("Entrada | XOR\n");
+        for (double[] entrada : entradas) {
+            double[] out = xorNeuralNetwork.predecir(entrada);
+
+            System.out.printf(
+                    "%.0f , %.0f | %s%n",
+                    entrada[0],
+                    entrada[1],
+                    Arrays.toString(out));
         }
     }
 }
